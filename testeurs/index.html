@@ -9,7 +9,7 @@
 <meta property="og:description" content="Gratuit, Android, 2 minutes. Tes applis se débloquent quand tu fais ton anglais.">
 <meta name="theme-color" content="#FFC533">
 <style>
-  :root { --bg:#F3EEE3; --card:#FFFCF5; --ink:#17140F; --muted:#746C5D; --sun:#FFC533; --green:#2FCB7C; }
+  :root { --bg:#F3EEE3; --card:#FFFCF5; --ink:#17140F; --muted:#746C5D; --sun:#FFC533; --green:#2FCB7C; --red:#D9452B; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
     font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
@@ -25,14 +25,24 @@
     display:grid; place-items:center; font-size:15px; }
   .step p { margin:0 0 12px 38px; color:var(--muted); font-size:15px; }
   .step p:last-child { margin-bottom:0; }
-  .btn { display:block; margin-left:38px; text-align:center; text-decoration:none; color:var(--ink);
+  .in { margin-left:38px; }
+  input { width:100%; font:inherit; font-size:17px; padding:12px 14px; border:2.5px solid var(--ink);
+    border-radius:14px; background:#fff; color:var(--ink); margin:0 0 10px; }
+  input:focus { outline:3px solid var(--sun); }
+  .err { display:none; color:var(--red); font-size:14px; font-weight:700; margin:-4px 0 10px; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; color:var(--ink); cursor:pointer;
     background:var(--sun); border:2.5px solid var(--ink); border-radius:14px; padding:13px 14px;
-    font-weight:800; font-size:17px; box-shadow:3px 3px 0 var(--ink); }
+    font:inherit; font-weight:800; font-size:17px; box-shadow:3px 3px 0 var(--ink); margin:0 0 10px; }
+  .btn:last-child { margin-bottom:0; }
+  .btn.alt { background:var(--card); font-size:15px; padding:10px 14px; }
   .btn:active { transform:translate(3px,3px); box-shadow:none; }
   .btn.done { background:var(--green); }
+  .note { display:none; background:var(--ink); color:#fff; border-radius:12px; padding:10px 12px; font-size:14px; margin:0 0 10px; }
+  .note b { color:var(--sun); }
   .warn { display:none; background:var(--ink); color:#fff; border-radius:16px; padding:14px 16px; margin:0 0 18px; }
   .warn b { color:var(--sun); }
   .warn .btn { margin:10px 0 0; }
+  .step .warn { margin:0 0 10px 38px; font-size:14px; }
   .foot { color:var(--muted); font-size:14px; margin-top:22px; }
   .foot a { color:var(--ink); }
 </style>
@@ -45,50 +55,107 @@
   <h1>Teste LearnToUnlock avant tout le monde</h1>
   <p class="sub">Gratuit · Android · 2 minutes</p>
 
-  <div class="warn" id="inapp">
-    <b>Ouvre cette page dans Chrome.</b> Dans Instagram ou TikTok, la connexion Google est bloquée.
-    <a class="btn" id="chrome" href="#">Ouvrir dans Chrome</a>
-  </div>
   <div class="warn" id="ios">
-    <b>Pas encore sur iPhone.</b> Le test est réservé à Android pour l'instant. Suis le compte pour la version iPhone !
+    <b>Tu es sur iPhone ?</b> <span id="ios-txt">La version iPhone n'est pas encore ouverte. Suis le compte pour être prévenu !</span>
+    <a class="btn" id="tf" href="#" target="_blank" rel="noopener" style="display:none">Tester sur iPhone (TestFlight)</a>
   </div>
 
   <div class="step">
-    <h2><span class="n">1</span>Rejoins le groupe des testeurs</h2>
-    <p>Touche « Rejoindre le groupe », avec le compte Google de ton téléphone.</p>
-    <a class="btn" data-step="1" href="https://groups.google.com/g/learntounlock-testeurs" target="_blank" rel="noopener">Rejoindre le groupe</a>
+    <h2><span class="n">1</span>Envoie ton adresse Gmail</h2>
+    <p>Celle du compte Google de ton téléphone (celui du Play Store). On l'ajoute à la liste des testeurs.</p>
+    <div class="in">
+      <input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="prenom.nom@gmail.com">
+      <div class="err" id="err">Vérifie ton adresse : elle doit ressembler à prenom.nom@gmail.com</div>
+      <div class="note" id="copied"><b>Message copié !</b> Dans la conversation Instagram, appuie longuement puis « Coller », et envoie.</div>
+      <button class="btn" id="dm" data-step="1">Envoyer par message Instagram</button>
+      <a class="btn alt" id="em" data-step="1" href="#">Ou l'envoyer par e-mail</a>
+    </div>
   </div>
   <div class="step">
-    <h2><span class="n">2</span>Active le test</h2>
-    <p>Reviens ici, puis touche « Devenir testeur ».</p>
-    <a class="btn" data-step="2" href="https://play.google.com/apps/testing/com.noahfloury.learntounlock" target="_blank" rel="noopener">Devenir testeur</a>
+    <h2><span class="n">2</span>Attends notre réponse</h2>
+    <p>On t'ajoute à la main et on te répond par message dès que c'est fait, en général dans la journée.</p>
   </div>
   <div class="step">
-    <h2><span class="n">3</span>Installe l'appli</h2>
+    <h2><span class="n">3</span>Active le test</h2>
+    <p>Une fois la réponse reçue, reviens ici et touche « Devenir testeur ». Connecte-toi avec la même adresse Gmail.</p>
+    <div class="warn" id="inapp">
+      <b>Ouvre d'abord cette page dans Chrome.</b> Dans Instagram ou TikTok, la connexion Google est bloquée.
+      <a class="btn" id="chrome" href="#">Ouvrir dans Chrome</a>
+    </div>
+    <div class="in"><a class="btn" data-step="3" href="https://play.google.com/apps/testing/com.noahfloury.learntounlock" target="_blank" rel="noopener">Devenir testeur</a></div>
+  </div>
+  <div class="step">
+    <h2><span class="n">4</span>Installe l'appli</h2>
     <p>Elle s'ouvre dans le Play Store, comme n'importe quelle appli.</p>
-    <a class="btn" data-step="3" href="https://play.google.com/store/apps/details?id=com.noahfloury.learntounlock" target="_blank" rel="noopener">Installer LearnToUnlock</a>
+    <div class="in"><a class="btn" data-step="4" href="https://play.google.com/store/apps/details?id=com.noahfloury.learntounlock" target="_blank" rel="noopener">Installer LearnToUnlock</a></div>
   </div>
   <div class="step">
-    <h2><span class="n">4</span>Garde-la 14 jours</h2>
-    <p>Pas besoin de verrouiller une appli. Ça me permet de la publier pour tout le monde. Merci !</p>
+    <h2><span class="n">5</span>Garde-la 14 jours</h2>
+    <p>Pas besoin de verrouiller une appli : il suffit de ne pas la désinstaller. C'est ce qui permet de la publier pour tout le monde. Merci !</p>
   </div>
 
   <p class="foot">Un souci ou une idée ? Écris à <a href="mailto:learntounlock.apps@gmail.com">learntounlock.apps@gmail.com</a> ou en message privé sur Instagram ou TikTok.<br>
   <a href="https://learntounlock.github.io/confidentialite/">Règles de confidentialité</a></p>
 </main>
 <script>
+  // À régler : identifiant Instagram du compte (sans @) et lien public TestFlight (vide = pas encore).
+  var INSTA = "learntounlock.apps";
+  var TESTFLIGHT = "";
+  var MAIL = "learntounlock.apps@gmail.com";
+
   var ua = navigator.userAgent || "";
-  if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("ios").style.display = "block";
-  else if (/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|; wv\)/.test(ua)) {
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    document.getElementById("ios").style.display = "block";
+    if (TESTFLIGHT) {
+      document.getElementById("ios-txt").textContent = "Installe TestFlight, puis touche le bouton. Pas besoin d'envoyer ton adresse.";
+      var tf = document.getElementById("tf"); tf.href = TESTFLIGHT; tf.style.display = "block";
+    }
+  } else if (/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|; wv\)/.test(ua)) {
     document.getElementById("inapp").style.display = "block";
     var u = location.href.replace(/^https?:\/\//, "");
     document.getElementById("chrome").href = "intent://" + u + "#Intent;scheme=https;package=com.android.chrome;end";
   }
+
+  var input = document.getElementById("mail"), err = document.getElementById("err");
+  try { input.value = localStorage.getItem("ltu-mail") || ""; } catch (e) {}
+  function getMail() {
+    var m = input.value.trim().toLowerCase();
+    var ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(m);
+    err.style.display = ok ? "none" : "block";
+    if (!ok) { input.focus(); return null; }
+    try { localStorage.setItem("ltu-mail", m); } catch (e) {}
+    return m;
+  }
+  function text(m) { return "Salut ! Je veux tester LearnToUnlock sur Android. Mon adresse Gmail : " + m; }
+  function done(b) {
+    document.querySelectorAll('[data-step="' + b.dataset.step + '"]').forEach(function (x) { x.classList.add("done"); });
+    try { localStorage.setItem("ltu-step-" + b.dataset.step, "1"); } catch (e) {}
+  }
+
+  document.getElementById("dm").addEventListener("click", function () {
+    var m = getMail(); if (!m) return;
+    var t = text(m), b = this;
+    function go() { document.getElementById("copied").style.display = "block"; done(b);
+      setTimeout(function () { location.href = "https://ig.me/m/" + INSTA; }, 900); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(go, function () { fallback(t); go(); });
+    else { fallback(t); go(); }
+  });
+  function fallback(t) {
+    var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  document.getElementById("em").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    var m = getMail(); if (!m) return;
+    done(this);
+    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Testeur LearnToUnlock") + "&body=" + encodeURIComponent(text(m));
+  });
+
   try {
-    document.querySelectorAll(".btn[data-step]").forEach(function (b) {
-      var k = "ltu-step-" + b.dataset.step;
-      if (localStorage.getItem(k)) b.classList.add("done");
-      b.addEventListener("click", function () { localStorage.setItem(k, "1"); b.classList.add("done"); });
+    document.querySelectorAll("[data-step]").forEach(function (b) {
+      if (localStorage.getItem("ltu-step-" + b.dataset.step)) b.classList.add("done");
+      if (b.tagName === "A" && b.dataset.step !== "1")
+        b.addEventListener("click", function () { done(b); });
     });
   } catch (e) {}
 </script>

@@ -1,6 +1,6 @@
 # Règles de confidentialité — LearnToUnlock
 
-Dernière mise à jour : 20 novembre 2026. Éditeur : Noah Floury. Contact : learntounlock.apps@gmail.com
+Dernière mise à jour : 2 décembre 2026. Éditeur : Noah Floury. Contact : learntounlock.apps@gmail.com
 
 LearnToUnlock ne demande aucun compte et n'affiche aucune publicité.
 
@@ -18,7 +18,9 @@ Dictionnaire : si tu l'acceptes, l'appli le télécharge une seule fois depuis G
 
 Partage de listes : uniquement quand tu le décides, via le menu Partager d'Android.
 
-Retours et signalements : « Envoyer un retour » (Réglages) et « Signaler » (sous la correction d'un exercice) ouvrent un e-mail prêt à envoyer à learntounlock.apps@gmail.com, avec la version de l'appli, le modèle du téléphone, la version d'Android, l'exercice concerné et, pour un retour, les erreurs techniques notées par l'appli. Rien ne part tant que tu n'as pas touché « Envoyer » dans ta messagerie. Ces e-mails servent seulement à corriger l'appli.
+Retours et signalements : « Envoyer un retour » (accueil, Réglages) et « Signaler » (sous la correction d'un exercice) ouvrent un écran où tu écris ton message. Quand tu touches « Envoyer », l'appli transmet au développeur, par un serveur Cloudflare : ton message, la version de l'appli, le modèle du téléphone, la version d'Android, l'exercice concerné ou, pour un retour, les erreurs techniques notées par l'appli, et un identifiant aléatoire de l'installation (pour limiter les abus). L'écran montre ce qui est joint avant l'envoi. Tu peux aussi choisir « Envoyer par e-mail » : le même texte s'ouvre alors dans ta messagerie, à l'adresse learntounlock.apps@gmail.com. Rien ne part tant que tu n'as pas touché « Envoyer ». Ces messages servent seulement à corriger l'appli.
+
+Mode garant (option) : le code secret partagé avec ton garant reste sur ton téléphone et n'est jamais mis dans une sauvegarde. L'invitation est un lien vers la page du garant (learntounlock.github.io/garant) : le secret est placé après le « # » du lien, une partie que le navigateur n'envoie jamais au serveur. La page calcule les codes sur le téléphone du garant et les garde dans son navigateur. Le bilan (nombre de déblocages et d'exercices de la semaine, jamais les applis ni ce que tu y fais) part seulement quand tu touches « Envoyer mon bilan », par le moyen que tu choisis (SMS, WhatsApp…).
 
 Génération par IA (option) : si tu la configures, le texte de ta demande est envoyé au serveur indiqué dans les réglages, seulement pour créer la liste demandée.
 
